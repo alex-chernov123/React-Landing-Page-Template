@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import emailjs from "emailjs-com";
 import React from "react";
 
@@ -15,6 +15,23 @@ export const Contact = (props) => {
     setState((prevState) => ({ ...prevState, [name]: value }));
   };
   const clearState = () => setState({ ...initialState });
+
+  const [copyMessage, setCopyMessage] = useState("");
+  const copyTimer = useRef(null);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
+
+  const handleCopyEmail = async () => {
+    clearTimeout(copyTimer.current);
+    setCopyMessage("");
+    try {
+      // Throws if the Clipboard API is missing, e.g. on insecure (http) pages
+      await navigator.clipboard.writeText(props.data.email);
+      setCopyMessage("Copied!");
+      copyTimer.current = setTimeout(() => setCopyMessage(""), 2000);
+    } catch (error) {
+      setCopyMessage("Copy failed. Please select the address and copy it.");
+    }
+  };
   
   
   const handleSubmit = (e) => {
@@ -122,7 +139,18 @@ export const Contact = (props) => {
                   <i className="fa fa-envelope-o"></i> Email
                 </span>{" "}
                 {props.data ? props.data.email : "loading"}
+                {props.data && (
+                  <button
+                    type="button"
+                    className="btn btn-custom copy-email-btn"
+                    aria-label="Copy email address"
+                    onClick={handleCopyEmail}
+                  >
+                    Copy email
+                  </button>
+                )}
               </p>
+              <p role="status">{copyMessage}</p>
             </div>
           </div>
           <div className="col-md-12">
