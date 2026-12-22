@@ -17,7 +17,7 @@ export const BackToTop = () => {
   const scrollToTop = () => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     // The button hides near the top, so move focus there instead of losing it.
-    document.querySelector(".navbar-brand").focus({ preventScroll: true });
+    document.querySelector(".navbar-brand")?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
       behavior: reduceMotion.matches ? "auto" : "smooth",
