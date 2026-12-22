@@ -559,6 +559,15 @@ label {
 #contact .contact-item i.fa {
   margin-right: 10px;
 }
+#contact .copy-email-btn {
+  margin: 0 0 0 10px;
+  padding: 6px 18px;
+  font-size: 13px;
+}
+#contact .copy-email-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
 #contact .social {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 50px;
