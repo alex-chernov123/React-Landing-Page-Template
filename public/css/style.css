@@ -173,7 +173,7 @@ hr {
   font-size: 15px;
   font-weight: 500;
   border-radius: 25px;
-  transition: all 0.5s linear;
+  transition: none;
   border: 0;
 }
 .btn-custom:hover,
@@ -502,6 +502,7 @@ header .intro-text {
   color: #fff;
   background: transparent;
   border: 2px solid #fff;
+  transition: all 0.5s linear;
 }
 #contact .btn-custom:hover {
   color: #1f386e;
