@@ -18,17 +18,28 @@ export const Contact = (props) => {
 
   const [copyMessage, setCopyMessage] = useState("");
   const copyTimer = useRef(null);
-  useEffect(() => () => clearTimeout(copyTimer.current), []);
+  const copyAttempt = useRef(0);
+  useEffect(
+    () => () => {
+      copyAttempt.current += 1;
+      clearTimeout(copyTimer.current);
+    },
+    []
+  );
 
   const handleCopyEmail = async () => {
+    // Only the latest click may update the message
+    const attempt = ++copyAttempt.current;
     clearTimeout(copyTimer.current);
     setCopyMessage("");
     try {
       // Throws if the Clipboard API is missing, e.g. on insecure (http) pages
       await navigator.clipboard.writeText(props.data.email);
+      if (attempt !== copyAttempt.current) return;
       setCopyMessage("Copied!");
       copyTimer.current = setTimeout(() => setCopyMessage(""), 2000);
     } catch (error) {
+      if (attempt !== copyAttempt.current) return;
       setCopyMessage("Copy failed. Please select the address and copy it.");
     }
   };
